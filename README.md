@@ -17,6 +17,10 @@ QUERYIQ helps users explore business data without needing to write SQL manually.
 - **Execution controls:** Configurable row limits and query timeouts.
 - **Interactive dashboard:** Streamlit interface with charts, generated SQL, data exploration, and CSV export.
 - **Automated testing:** 152 passing unit and integration tests.
+<img width="1882" height="693" alt="Screenshot 2026-12-03 211534" src="https://github.com/user-attachments/assets/99f3687a-fc38-4194-b135-2ef983b91f5c" />
+<img width="1767" height="790" alt="Screenshot 2026-12-03 211607" src="https://github.com/user-attachments/assets/1acc12df-36af-480d-8ac2-7942b929dd34" />
+<img width="1742" height="497" alt="Screenshot 2026-12-03 211616" src="https://github.com/user-attachments/assets/e7fa126e-c6be-41e7-a77b-9418313dca00" />
+
 
 ## Architecture
 
