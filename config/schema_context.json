@@ -1,0 +1,452 @@
+{
+    "database": "FashionRetailDB",
+    "schema": "dbo",
+    "business_context": {
+        "description": "Fashion retail sales analytics database containing customer, product, order and order-item information.",
+        "currency": "INR",
+        "data_period": {
+            "start_date": "2025-01-01",
+            "end_date": "2025-12-31"
+        }
+    },
+    "tables": {
+        "DimCustomer": {
+            "description": "Customer information and segmentation.",
+            "primary_keys": [
+                "CustomerKey"
+            ],
+            "columns": [
+                {
+                    "name": "CustomerKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": true
+                },
+                {
+                    "name": "CustomerID",
+                    "data_type": "VARCHAR(20)",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "CustomerName",
+                    "data_type": "NVARCHAR(150)",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "Gender",
+                    "data_type": "VARCHAR(20)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "Age",
+                    "data_type": "TINYINT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "City",
+                    "data_type": "NVARCHAR(100)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "State",
+                    "data_type": "NVARCHAR(100)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "CustomerSegment",
+                    "data_type": "VARCHAR(30)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "CreatedAt",
+                    "data_type": "DATETIME2",
+                    "nullable": true,
+                    "primary_key": false
+                }
+            ]
+        },
+        "DimDate": {
+            "description": "Calendar and date dimension for time-based analysis.",
+            "primary_keys": [
+                "DateKey"
+            ],
+            "columns": [
+                {
+                    "name": "DateKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": true
+                },
+                {
+                    "name": "FullDate",
+                    "data_type": "DATE",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "CalendarYear",
+                    "data_type": "SMALLINT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "QuarterNumber",
+                    "data_type": "TINYINT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "QuarterName",
+                    "data_type": "VARCHAR(2)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "MonthNumber",
+                    "data_type": "TINYINT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "MonthName",
+                    "data_type": "VARCHAR(20)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "MonthYear",
+                    "data_type": "VARCHAR(20)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "DayNumber",
+                    "data_type": "TINYINT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "DayName",
+                    "data_type": "VARCHAR(20)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "IsWeekend",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "primary_key": false
+                }
+            ]
+        },
+        "DimProduct": {
+            "description": "Product information, brands, prices and discounts.",
+            "primary_keys": [
+                "ProductKey"
+            ],
+            "columns": [
+                {
+                    "name": "ProductKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": true
+                },
+                {
+                    "name": "ProductStageID",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "Brand",
+                    "data_type": "NVARCHAR(150)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "Title",
+                    "data_type": "NVARCHAR(500)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "OriginalPrice",
+                    "data_type": "DECIMAL(12, 2)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "SalePrice",
+                    "data_type": "DECIMAL(12, 2)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "DiscountAmount",
+                    "data_type": "DECIMAL(12, 2)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "DiscountPct",
+                    "data_type": "DECIMAL(8, 2)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "HasMissingBrand",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "HasMissingTitle",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "HasMissingOriginalPrice",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "HasMissingSalePrice",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "DataQualityStatus",
+                    "data_type": "NVARCHAR(100)",
+                    "nullable": true,
+                    "primary_key": false
+                },
+                {
+                    "name": "CreatedAt",
+                    "data_type": "DATETIME2",
+                    "nullable": true,
+                    "primary_key": false
+                }
+            ]
+        },
+        "FactOrders": {
+            "description": "Order-level information including customer, date, status and payment method.",
+            "primary_keys": [
+                "OrderKey"
+            ],
+            "columns": [
+                {
+                    "name": "OrderKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": true
+                },
+                {
+                    "name": "OrderID",
+                    "data_type": "VARCHAR(30)",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "CustomerKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "OrderDateKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "OrderStatus",
+                    "data_type": "VARCHAR(30)",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "PaymentMethod",
+                    "data_type": "VARCHAR(30)",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "CreatedAt",
+                    "data_type": "DATETIME2",
+                    "nullable": true,
+                    "primary_key": false
+                }
+            ]
+        },
+        "FactOrderItems": {
+            "description": "Individual products, quantities and recorded revenue within orders.",
+            "primary_keys": [
+                "OrderItemKey"
+            ],
+            "columns": [
+                {
+                    "name": "OrderItemKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": true
+                },
+                {
+                    "name": "OrderKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "ProductKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "Quantity",
+                    "data_type": "SMALLINT",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "UnitSalePrice",
+                    "data_type": "DECIMAL(12, 2)",
+                    "nullable": false,
+                    "primary_key": false
+                },
+                {
+                    "name": "LineRevenue",
+                    "data_type": "DECIMAL(14, 2)",
+                    "nullable": true,
+                    "primary_key": false
+                }
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "from_table": "FactOrders",
+            "from_columns": [
+                "CustomerKey"
+            ],
+            "to_table": "DimCustomer",
+            "to_columns": [
+                "CustomerKey"
+            ],
+            "relationship_type": "foreign_key"
+        },
+        {
+            "from_table": "FactOrders",
+            "from_columns": [
+                "OrderDateKey"
+            ],
+            "to_table": "DimDate",
+            "to_columns": [
+                "DateKey"
+            ],
+            "relationship_type": "foreign_key"
+        },
+        {
+            "from_table": "FactOrderItems",
+            "from_columns": [
+                "OrderKey"
+            ],
+            "to_table": "FactOrders",
+            "to_columns": [
+                "OrderKey"
+            ],
+            "relationship_type": "foreign_key"
+        },
+        {
+            "from_table": "FactOrderItems",
+            "from_columns": [
+                "ProductKey"
+            ],
+            "to_table": "DimProduct",
+            "to_columns": [
+                "ProductKey"
+            ],
+            "relationship_type": "foreign_key"
+        }
+    ],
+    "metrics": {
+        "total_recorded_revenue": {
+            "description": "Sum of recorded revenue across all order items, regardless of order status.",
+            "formula": "SUM(FactOrderItems.LineRevenue)",
+            "source_column": "FactOrderItems.LineRevenue"
+        },
+        "delivered_order_revenue": {
+            "description": "Recorded order-item revenue associated with Delivered orders.",
+            "formula": "SUM(FactOrderItems.LineRevenue) WHERE FactOrders.OrderStatus = 'Delivered'",
+            "source_column": "FactOrderItems.LineRevenue"
+        },
+        "total_orders": {
+            "description": "Distinct number of orders.",
+            "formula": "COUNT(DISTINCT FactOrders.OrderKey)"
+        },
+        "total_units_sold": {
+            "description": "Sum of quantities across order items.",
+            "formula": "SUM(FactOrderItems.Quantity)"
+        },
+        "average_line_revenue": {
+            "description": "Average recorded revenue per order-item row.",
+            "formula": "AVG(FactOrderItems.LineRevenue)"
+        },
+        "average_order_value": {
+            "description": "Average recorded order value per order.",
+            "formula": "Total recorded order-item revenue divided by distinct order count"
+        }
+    },
+    "business_rules": [
+        "Always use FactOrderItems.LineRevenue as the recorded revenue measure.",
+        "LineRevenue has been validated against Quantity multiplied by UnitSalePrice for all 12656 order-item records.",
+        "Join FactOrderItems to FactOrders using OrderKey for order-status analysis.",
+        "Use COUNT(DISTINCT FactOrders.OrderKey) when counting orders after joining order items.",
+        "Do not treat total recorded revenue as delivered-order revenue.",
+        "Do not describe delivered-order revenue as cash collected or recognized accounting revenue.",
+        "Cancelled orders must be excluded from delivered-order revenue.",
+        "Do not assume that all revenue questions mean delivered-order revenue. State the metric definition used.",
+        "Use DimDate for calendar-based analysis.",
+        "Use DimProduct.Brand for brand-level analysis.",
+        "Do not expose staging or raw-import tables to the analytics agent by default.",
+        "Do not invent columns, tables or relationships."
+    ],
+    "known_order_statuses": [
+        "Delivered",
+        "Shipped",
+        "Processing",
+        "Cancelled"
+    ],
+    "known_payment_methods": [
+        "UPI",
+        "Card",
+        "COD",
+        "Net Banking"
+    ],
+    "agent_restrictions": {
+        "allowed_tables": [
+            "DimCustomer",
+            "DimDate",
+            "DimProduct",
+            "FactOrders",
+            "FactOrderItems"
+        ],
+        "read_only": true,
+        "allow_select": true,
+        "allow_insert": false,
+        "allow_update": false,
+        "allow_delete": false,
+        "allow_drop": false,
+        "allow_alter": false
+    }
+}

@@ -1,0 +1,163 @@
+
+{
+    "database": "FashionRetailDB",
+
+    "business_context": {
+        "description": "Fashion retail sales analytics database containing customer, product, order and order-item information.",
+        "currency": "INR",
+        "data_period": {
+            "start_date": "2025-01-01",
+            "end_date": "2025-12-31"
+        }
+    },
+
+    "tables": {
+        "DimCustomer": {
+            "description": "Customer information.",
+            "business_use": [
+                "Customer segmentation",
+                "Customer demographics",
+                "Geographical analysis"
+            ]
+        },
+
+        "DimDate": {
+            "description": "Calendar dimension for time-based analysis.",
+            "business_use": [
+                "Monthly sales trends",
+                "Quarterly analysis",
+                "Yearly comparisons"
+            ]
+        },
+
+        "DimProduct": {
+            "description": "Product details including brand, title, original price, sale price and discounts.",
+            "business_use": [
+                "Brand performance",
+                "Product performance",
+                "Discount analysis"
+            ]
+        },
+
+        "FactOrders": {
+            "description": "Order-level information.",
+            "business_use": [
+                "Order counts",
+                "Order status analysis",
+                "Payment method analysis"
+            ]
+        },
+
+        "FactOrderItems": {
+            "description": "Individual products and quantities associated with orders.",
+            "business_use": [
+                "Revenue analysis",
+                "Quantity analysis",
+                "Product sales analysis"
+            ]
+        }
+    },
+
+    "relationships": [
+        {
+            "from": "FactOrders.CustomerKey",
+            "to": "DimCustomer.CustomerKey",
+            "purpose": "Connect orders to customers."
+        },
+        {
+            "from": "FactOrders.OrderDateKey",
+            "to": "DimDate.DateKey",
+            "purpose": "Connect orders to calendar dates."
+        },
+        {
+            "from": "FactOrderItems.OrderKey",
+            "to": "FactOrders.OrderKey",
+            "purpose": "Connect order items to their orders."
+        },
+        {
+            "from": "FactOrderItems.ProductKey",
+            "to": "DimProduct.ProductKey",
+            "purpose": "Connect order items to products."
+        }
+    ],
+
+    "metrics": {
+        "total_recorded_revenue": {
+            "description": "Sum of recorded revenue across all order items, regardless of order status.",
+            "formula": "SUM(FactOrderItems.LineRevenue)",
+            "source_column": "FactOrderItems.LineRevenue"
+        },
+
+        "delivered_order_revenue": {
+            "description": "Recorded order-item revenue associated with Delivered orders.",
+            "formula": "SUM(FactOrderItems.LineRevenue) WHERE FactOrders.OrderStatus = 'Delivered'",
+            "source_column": "FactOrderItems.LineRevenue"
+        },
+
+        "total_orders": {
+            "description": "Distinct number of orders.",
+            "formula": "COUNT(DISTINCT FactOrders.OrderKey)"
+        },
+
+        "total_units_sold": {
+            "description": "Sum of quantities across order items.",
+            "formula": "SUM(FactOrderItems.Quantity)"
+        },
+
+        "average_line_revenue": {
+            "description": "Average recorded revenue per order-item row.",
+            "formula": "AVG(FactOrderItems.LineRevenue)"
+        },
+
+        "average_order_value": {
+            "description": "Average recorded order value per order.",
+            "formula": "Total recorded order-item revenue divided by distinct order count"
+        }
+    },
+
+    "business_rules": [
+        "Always use FactOrderItems.LineRevenue as the recorded revenue measure.",
+        "LineRevenue has been validated against Quantity multiplied by UnitSalePrice for all 12656 order-item records.",
+        "Join FactOrderItems to FactOrders using OrderKey for order-status analysis.",
+        "Use COUNT(DISTINCT FactOrders.OrderKey) when counting orders after joining order items.",
+        "Do not treat total recorded revenue as delivered-order revenue.",
+        "Do not describe delivered-order revenue as cash collected or recognized accounting revenue.",
+        "Cancelled orders must be excluded from delivered-order revenue.",
+        "Do not assume that all revenue questions mean delivered-order revenue. State the metric definition used.",
+        "Use DimDate for calendar-based analysis.",
+        "Use DimProduct.Brand for brand-level analysis.",
+        "Do not expose staging or raw-import tables to the analytics agent by default.",
+        "Do not invent columns, tables or relationships."
+    ],
+
+    "known_order_statuses": [
+        "Delivered",
+        "Shipped",
+        "Processing",
+        "Cancelled"
+    ],
+
+    "known_payment_methods": [
+        "UPI",
+        "Card",
+        "COD",
+        "Net Banking"
+    ],
+
+    "agent_restrictions": {
+        "allowed_tables": [
+            "DimCustomer",
+            "DimDate",
+            "DimProduct",
+            "FactOrders",
+            "FactOrderItems"
+        ],
+        "read_only": true,
+        "allow_select": true,
+        "allow_insert": false,
+        "allow_update": false,
+        "allow_delete": false,
+        "allow_drop": false,
+        "allow_alter": false
+    }
+}

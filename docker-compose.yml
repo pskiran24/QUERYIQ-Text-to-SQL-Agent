@@ -1,0 +1,13 @@
+
+services:
+  frontend:
+    image: queryiq-frontend:1.1
+    container_name: queryiq-frontend
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      TEXT_TO_SQL_API_URL: http://host.docker.internal:8000
+      QUERYIQ_API_KEY: ${QUERYIQ_API_KEY:?QUERYIQ_API_KEY must be configured in .env}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

@@ -1,0 +1,422 @@
+{
+    "database": "FashionRetailDB",
+    "schema": "dbo",
+    "generated_at": "2026-12-03T12:54:56.972814+05:30",
+    "tables": {
+        "DimCustomer": {
+            "description": "Customer information and segmentation.",
+            "primary_keys": [
+                "CustomerKey"
+            ],
+            "columns": [
+                {
+                    "name": "CustomerKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": true
+                },
+                {
+                    "name": "CustomerID",
+                    "data_type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "CustomerName",
+                    "data_type": "NVARCHAR(150) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "Gender",
+                    "data_type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "Age",
+                    "data_type": "TINYINT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "City",
+                    "data_type": "NVARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "State",
+                    "data_type": "NVARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "CustomerSegment",
+                    "data_type": "VARCHAR(30) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "CreatedAt",
+                    "data_type": "DATETIME2",
+                    "nullable": true,
+                    "default": "(sysdatetime())",
+                    "primary_key": false
+                }
+            ]
+        },
+        "DimDate": {
+            "description": "Calendar and date dimension for time-based analysis.",
+            "primary_keys": [
+                "DateKey"
+            ],
+            "columns": [
+                {
+                    "name": "DateKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": true
+                },
+                {
+                    "name": "FullDate",
+                    "data_type": "DATE",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "CalendarYear",
+                    "data_type": "SMALLINT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "QuarterNumber",
+                    "data_type": "TINYINT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "QuarterName",
+                    "data_type": "VARCHAR(2) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "MonthNumber",
+                    "data_type": "TINYINT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "MonthName",
+                    "data_type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "MonthYear",
+                    "data_type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "DayNumber",
+                    "data_type": "TINYINT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "DayName",
+                    "data_type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "IsWeekend",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                }
+            ]
+        },
+        "DimProduct": {
+            "description": "Product information, brands, prices and discounts.",
+            "primary_keys": [
+                "ProductKey"
+            ],
+            "columns": [
+                {
+                    "name": "ProductKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": true
+                },
+                {
+                    "name": "ProductStageID",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "Brand",
+                    "data_type": "NVARCHAR(150) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "Title",
+                    "data_type": "NVARCHAR(500) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "OriginalPrice",
+                    "data_type": "DECIMAL(12, 2)",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "SalePrice",
+                    "data_type": "DECIMAL(12, 2)",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "DiscountAmount",
+                    "data_type": "DECIMAL(12, 2)",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "DiscountPct",
+                    "data_type": "DECIMAL(8, 2)",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "HasMissingBrand",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "HasMissingTitle",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "HasMissingOriginalPrice",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "HasMissingSalePrice",
+                    "data_type": "BIT",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "DataQualityStatus",
+                    "data_type": "NVARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "CreatedAt",
+                    "data_type": "DATETIME2",
+                    "nullable": true,
+                    "default": "(sysdatetime())",
+                    "primary_key": false
+                }
+            ]
+        },
+        "FactOrders": {
+            "description": "Order-level information including customer, date, status and payment method.",
+            "primary_keys": [
+                "OrderKey"
+            ],
+            "columns": [
+                {
+                    "name": "OrderKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": true
+                },
+                {
+                    "name": "OrderID",
+                    "data_type": "VARCHAR(30) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "CustomerKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "OrderDateKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "OrderStatus",
+                    "data_type": "VARCHAR(30) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "PaymentMethod",
+                    "data_type": "VARCHAR(30) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "CreatedAt",
+                    "data_type": "DATETIME2",
+                    "nullable": true,
+                    "default": "(sysdatetime())",
+                    "primary_key": false
+                }
+            ]
+        },
+        "FactOrderItems": {
+            "description": "Individual products, quantities and recorded revenue within orders.",
+            "primary_keys": [
+                "OrderItemKey"
+            ],
+            "columns": [
+                {
+                    "name": "OrderItemKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": true
+                },
+                {
+                    "name": "OrderKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "ProductKey",
+                    "data_type": "INTEGER",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "Quantity",
+                    "data_type": "SMALLINT",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "UnitSalePrice",
+                    "data_type": "DECIMAL(12, 2)",
+                    "nullable": false,
+                    "default": null,
+                    "primary_key": false
+                },
+                {
+                    "name": "LineRevenue",
+                    "data_type": "DECIMAL(14, 2)",
+                    "nullable": true,
+                    "default": null,
+                    "primary_key": false
+                }
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "from_table": "FactOrders",
+            "from_columns": [
+                "CustomerKey"
+            ],
+            "to_table": "DimCustomer",
+            "to_columns": [
+                "CustomerKey"
+            ],
+            "relationship_type": "foreign_key"
+        },
+        {
+            "from_table": "FactOrders",
+            "from_columns": [
+                "OrderDateKey"
+            ],
+            "to_table": "DimDate",
+            "to_columns": [
+                "DateKey"
+            ],
+            "relationship_type": "foreign_key"
+        },
+        {
+            "from_table": "FactOrderItems",
+            "from_columns": [
+                "OrderKey"
+            ],
+            "to_table": "FactOrders",
+            "to_columns": [
+                "OrderKey"
+            ],
+            "relationship_type": "foreign_key"
+        },
+        {
+            "from_table": "FactOrderItems",
+            "from_columns": [
+                "ProductKey"
+            ],
+            "to_table": "DimProduct",
+            "to_columns": [
+                "ProductKey"
+            ],
+            "relationship_type": "foreign_key"
+        }
+    ]
+}
